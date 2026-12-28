@@ -1,0 +1,29 @@
+{
+  "name": "li-jia-yun-portfolio",
+  "private": true,
+  "version": "3.0.1",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/build.mjs && node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "pages": "node tools/build.mjs && node tools/release.mjs --pages",
+    "release": "node tools/build.mjs && node tools/release.mjs",
+    "test:pages": "node tests/pages.mjs",
+    "test:published": "node tests/published.mjs",
+    "photo": "node tools/photo.mjs",
+    "test": "npm run pages && npm run test:pages && node tests/survey.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.2",
+    "playwright-core": "1.65.1",
+    "sharp": "0.35.6"
+  },
+  "description": "李佳芸个人作品集",
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}
