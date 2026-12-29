@@ -1,3 +1,4 @@
+import {displayImage,fullImage,loadPicture,warmImages} from './portfolio-images.js'
 import {scenes} from './works.js'
 import {$,$$,p,animate,route,clean,beep,cycle,number,clamp,say,fileUrl} from './runtime.js'
 import {initAtlas,siteImage} from './architecture/atlas.js'
@@ -29,13 +30,23 @@ export function initScenes(){
   plate.innerHTML='<img class="scene-art" draggable="false"><div class="etch"><img alt="" class="scene-mono"></div>'
   film.append(plate)
   const art=$('.scene-art',plate),mono=$('.scene-mono',plate)
-  art.onload=()=>{
-    if(art.getAttribute('src')!==still(photo))return
-    $('.shutter').disabled=false
-    position()
-    animate(plate,[{opacity:.45},{opacity:1}],300)
+  let warmTimer, source
+  const setImage={sensitise(){if(source)mono.src=source}}
+  function showArt(id, full=false){
+    const url = full ? fullImage(id) : displayImage(id)
+    const index = photo
+    loadPicture(art,url,{fallback:full ? displayImage(id) : fullImage(id),keep:full,ready:()=>{
+      source = art.currentSrc || art.src
+      if($('#gallery').dataset.stock!=='raw')setImage.sensitise()
+      $('.shutter').disabled=false
+      position()
+      clearTimeout(warmTimer)
+      warmTimer=setTimeout(()=>{
+        if(route()!=='gallery'||photo!==index||full)return
+        warmImages([-1,1].map(step=>frames[cycle(photo+step,frames.length)][1]))
+      },240)
+    }})
   }
-  const setImage={sensitise(){mono.src=art.src||still(photo)}}
   const tools=initFilmTools(view,film,setImage)
   const lens=opticalTrack(film,tools)
   setupCapture(view,film,frames,()=>photo)
@@ -62,6 +73,7 @@ export function initScenes(){
     const ratio=next/zoom
     x=focus[0]-(focus[0]-x-ix)*ratio-ix
     y=focus[1]-(focus[1]-y-iy)*ratio-iy
+    if (zoom<=1 && next>1 && galleryInit)showArt(frames[photo][1],true)
     zoom=next
     range.value=zoom;value.textContent=zoom.toFixed(1)+'×'
     range.style.setProperty('--amount',((zoom-1)/2)*100+'%')
@@ -76,8 +88,13 @@ export function initScenes(){
     $('.shutter').disabled=true
     plate.dataset.site=photo
     art.alt=frames[photo][0]
-    art.src=mono.src=still(photo)
-    if(art.complete&&art.naturalWidth)$('.shutter').disabled=false
+    source=null
+    mono.removeAttribute('src')
+    showArt(frames[photo][1])
+    if(art.dataset.imageState==='ready'){
+      source=art.currentSrc || art.src
+      $('.shutter').disabled=false
+    }
     tools.caption()
     $('#photo-num').textContent=number(photo+1)+' / '+number(frames.length)
     $('#photo-name').textContent=frames[photo][0]

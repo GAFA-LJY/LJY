@@ -371,3 +371,12 @@ body[data-page=projects]:has(.portfolio-mode) .utilities{--nav-ink:#17191d;--nav
   #projects[data-work=wanli] .voyage-open{padding-inline:10px;min-width:0;font-size:14px;gap:6px;margin-right:6px}
   #projects[data-work=wanli] .read-notes{font-size:14px}
 }
+
+.image-surface > img[data-image-state=pending],
+.image-surface > img[data-image-state=error]{visibility:hidden}
+.image-status{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1;font:600 13px var(--zh)}
+.image-status:empty{display:none}
+.image-status:not(:empty){color:#fff;text-shadow:0 1px 3px #14191b,0 1px 5px #14191b}
+.work-lightbox,.note-shot{position:relative}
+.note-shot .image-status:not(:empty){position:static;color:#444;text-shadow:none;justify-items:start}
+.paper-lab .paper-loading:not(:empty){inset:auto 12px 12px;color:#17191c;text-shadow:none}

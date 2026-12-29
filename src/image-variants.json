@@ -1,0 +1,316 @@
+{
+  "cards1": [
+    "mobile",
+    "display"
+  ],
+  "cards2": [
+    "mobile",
+    "display"
+  ],
+  "cards3": [
+    "mobile",
+    "display"
+  ],
+  "cards4": [
+    "mobile",
+    "display"
+  ],
+  "cast1": [
+    "mobile",
+    "display"
+  ],
+  "cast10": [
+    "mobile"
+  ],
+  "cast11": [
+    "mobile"
+  ],
+  "cast12": [
+    "mobile",
+    "display"
+  ],
+  "cast13": [
+    "mobile",
+    "display"
+  ],
+  "cast14": [
+    "mobile"
+  ],
+  "cast2": [
+    "mobile",
+    "display"
+  ],
+  "cast3": [
+    "mobile",
+    "display"
+  ],
+  "cast4": [
+    "mobile",
+    "display"
+  ],
+  "cast5": [
+    "mobile",
+    "display"
+  ],
+  "cast6": [
+    "mobile"
+  ],
+  "cast7": [
+    "mobile",
+    "display"
+  ],
+  "cast8": [
+    "mobile",
+    "display"
+  ],
+  "cast9": [
+    "mobile",
+    "display"
+  ],
+  "edit1": [
+    "mobile",
+    "display"
+  ],
+  "edit2": [
+    "mobile",
+    "display"
+  ],
+  "edit3": [
+    "mobile",
+    "display"
+  ],
+  "scene1": [
+    "mobile",
+    "display"
+  ],
+  "scene10": [
+    "mobile",
+    "display"
+  ],
+  "scene11": [
+    "mobile",
+    "display"
+  ],
+  "scene12": [
+    "mobile",
+    "display"
+  ],
+  "scene2": [
+    "mobile",
+    "display"
+  ],
+  "scene3": [
+    "mobile",
+    "display"
+  ],
+  "scene4": [
+    "mobile",
+    "display"
+  ],
+  "scene5": [
+    "mobile",
+    "display"
+  ],
+  "scene6": [
+    "mobile"
+  ],
+  "scene7": [
+    "mobile"
+  ],
+  "scene8": [
+    "mobile",
+    "display"
+  ],
+  "scene9": [
+    "mobile",
+    "display"
+  ],
+  "tx-back": [
+    "mobile",
+    "display"
+  ],
+  "tx-box": [
+    "mobile",
+    "display"
+  ],
+  "tx-boy": [
+    "mobile"
+  ],
+  "tx-clubs-5": [
+    "mobile",
+    "display"
+  ],
+  "tx-clubs-a": [
+    "mobile",
+    "display"
+  ],
+  "tx-clubs-k": [
+    "mobile",
+    "display"
+  ],
+  "tx-cover": [
+    "mobile",
+    "display"
+  ],
+  "tx-diamonds-5": [
+    "mobile",
+    "display"
+  ],
+  "tx-diamonds-a": [
+    "mobile",
+    "display"
+  ],
+  "tx-diamonds-k": [
+    "mobile",
+    "display"
+  ],
+  "tx-display-1": [
+    "mobile",
+    "display"
+  ],
+  "tx-display-3": [
+    "mobile",
+    "display"
+  ],
+  "tx-hearts-5": [
+    "mobile",
+    "display"
+  ],
+  "tx-hearts-a": [
+    "mobile",
+    "display"
+  ],
+  "tx-hearts-k": [
+    "mobile",
+    "display"
+  ],
+  "tx-home": [
+    "mobile"
+  ],
+  "tx-joker-black": [
+    "mobile",
+    "display"
+  ],
+  "tx-joker-red": [
+    "mobile",
+    "display"
+  ],
+  "tx-medical": [
+    "mobile"
+  ],
+  "tx-motif-clubs": [
+    "mobile"
+  ],
+  "tx-motif-diamonds": [
+    "mobile"
+  ],
+  "tx-motif-hearts": [
+    "mobile"
+  ],
+  "tx-motif-spades": [
+    "mobile"
+  ],
+  "tx-press": [
+    "mobile"
+  ],
+  "tx-rail": [
+    "mobile"
+  ],
+  "tx-republic": [
+    "mobile"
+  ],
+  "tx-spades-5": [
+    "mobile",
+    "display"
+  ],
+  "tx-spades-a": [
+    "mobile",
+    "display"
+  ],
+  "tx-spades-k": [
+    "mobile",
+    "display"
+  ],
+  "tx-voyage": [
+    "mobile"
+  ],
+  "tx-youth": [
+    "mobile"
+  ],
+  "voyage": [
+    "mobile",
+    "display"
+  ],
+  "wanli-edit-alley": [
+    "mobile",
+    "display"
+  ],
+  "wanli-edit-photo": [
+    "mobile",
+    "display"
+  ],
+  "wanli-shot-01": [
+    "mobile"
+  ],
+  "wanli-shot-02": [
+    "mobile"
+  ],
+  "wanli-shot-03": [
+    "mobile"
+  ],
+  "wanli-shot-04": [
+    "mobile"
+  ],
+  "wanli-shot-05": [
+    "mobile"
+  ],
+  "wanli-shot-06": [
+    "mobile"
+  ],
+  "wanli-shot-08": [
+    "mobile"
+  ],
+  "wanli-shot-09": [
+    "mobile"
+  ],
+  "wanli-shot-12": [
+    "mobile"
+  ],
+  "wanli-shot-14": [
+    "mobile"
+  ],
+  "wanli-shot-15": [
+    "mobile"
+  ],
+  "wanli-shot-16": [
+    "mobile"
+  ],
+  "wanli-shot-18": [
+    "mobile"
+  ],
+  "wanli-shot-19": [
+    "mobile"
+  ],
+  "wanli-shot-20": [
+    "mobile"
+  ],
+  "wanli-shot-21": [
+    "mobile"
+  ],
+  "wanli-shot-22": [
+    "mobile"
+  ],
+  "wanli-shot-23": [
+    "mobile"
+  ],
+  "wanli-shot-24": [
+    "mobile"
+  ],
+  "wanli-shot-25": [
+    "mobile"
+  ],
+  "wanli-workflow": [
+    "mobile",
+    "display"
+  ]
+}

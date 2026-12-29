@@ -1,4 +1,5 @@
-import {$,$$,fileUrl,number} from './runtime.js'
+import {displayImage,fullImage,loadPicture} from './portfolio-images.js'
+import {$,$$,number} from './runtime.js'
 import {works,edits,wanliEdits} from './works.js'
 import script from './storyboard.json' with {type:'json'}
 
@@ -54,7 +55,7 @@ export function initProcess(buttons,openImage){
       button.className='note-shot'
       button.dataset.open='work-viewer'
       button.innerHTML='<span><b>'+number(i+1)+'</b>'+label+'</span><img loading="lazy" alt="">'
-      $('img',button).src=fileUrl('./media/portfolio/'+id+'.webp')
+      loadPicture($('img',button),displayImage(id),{fallback:fullImage(id)})
       button.onclick=()=>openImage(items,i)
       paper.append(button)
     }

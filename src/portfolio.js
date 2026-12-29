@@ -1,3 +1,4 @@
+import {displayImage,fullImage,loadPicture,warmImages} from './portfolio-images.js'
 import {initPaper} from './paper.js'
 import {$, $$, animate, cycle, fileUrl, number, popup, route} from './runtime.js'
 import {works,casts} from './works.js'
@@ -52,7 +53,7 @@ function initVoyage(dialog) {
     if(event.key==='ArrowLeft'&&current>0)select(current-1)
   })
   return ()=>{
-    $('img',chart).src = asset('voyage')
+    loadPicture($('img',chart),displayImage('voyage'),{fallback:fullImage('voyage')})
     select(0)
   }
 }
@@ -118,7 +119,7 @@ export function initPortfolio(){
     length.textContent=number(Math.floor(seconds/60))+':'+number(seconds%60)
   }
   const pause=()=>video.pause()
-  let work,frame,images
+  let work,frame,images,warmTimer
   const slug=()=>works[here()].slug
   const noteLinks=[]
   const buttons = works.map((item,index)=>{
@@ -127,6 +128,7 @@ export function initPortfolio(){
     link.innerHTML = '<b></b><img alt=""><span></span>'
     $('b',link).textContent = number(index+1)
     $('span',link).textContent = item.title
+    $('img',link).loading = 'lazy'
     $('img',link).src = asset(item.images[item.cover||0][0]+'-thumb')
     list.append(link)
     const note=link.cloneNode(true)
@@ -154,8 +156,8 @@ export function initPortfolio(){
     $('#viewer-title').textContent = work.title
     const image = $('img',lightbox)
     lightbox.classList.toggle('card-asset',id.startsWith('tx-'))
-    image.src = asset(id)
     image.alt = caption
+    loadPicture(image,fullImage(id))
     setZoom(false)
   }
 
@@ -171,14 +173,22 @@ export function initPortfolio(){
     }
     stage.hidden=!lab.hidden||!video.parentElement.hidden
     const panels=stage.hidden?[]:pair?[preview,other]:[preview]
+    clearTimeout(warmTimer)
+    const nextImages = images
+    const nextFrame = frame
+    const warm = () => {
+      clearTimeout(warmTimer)
+      warmTimer = setTimeout(() => {
+        if (route()!=='projects' || images!==nextImages || frame!==nextFrame || viewer.open) return
+        const adjacent = pair ? [first-2,first+2] : [frame-1,frame+1]
+        warmImages(adjacent.map(i=>images[cycle(i,images.length)][0]))
+      },240)
+    }
     panels.forEach((button,i)=>{
       const [key,label]=images[first+i]
       const image=$('img',button)
-      if(image.getAttribute('src')!==asset(key)){
-        image.src=asset(key)
-        if(!viewer.open)animate(image,[{opacity:.45},{opacity:1}],270)
-      }
       image.alt=label
+      loadPicture(image,displayImage(key),{fallback:fullImage(key),ready:warm})
       button.setAttribute('aria-label','放大查看'+label)
       button.onclick=()=>{
         if(frame!==first+i)showFrame(first+i)
@@ -291,6 +301,8 @@ export function initPortfolio(){
     images.forEach(([id,caption],i)=>{
       const button = document.createElement('button')
       const image = document.createElement('img')
+      image.loading = 'lazy'
+      image.decoding = 'async'
       image.src = asset(id+'-thumb')
       image.alt = caption
       button.append(image)

@@ -1,10 +1,22 @@
 // 使用相同的透视坐标系渲染纸张、切边和折页，不依赖 WebGL。
-import {$,clamp,p,fileUrl} from './runtime.js'
+import {$,clamp,p} from './runtime.js'
 import {Spring,mix,smooth,nearestAngle,runner} from './kinetics.js'
 import {cardBack,motifScenes} from './works.js'
 import shapes from './paper-geometry.json' with {type:'json'}
 
-const texture=id=>'url("'+fileUrl('./media/portfolio/'+id+'.webp')+'")'
+import {displayImage,fullImage,loadPicture} from './portfolio-images.js'
+
+const texture = url => 'url("'+url+'")'
+
+function verifyTexture(url) {
+  return new Promise((resolve,reject)=>{
+    const image = new Image()
+    image.onload = ()=>resolve(url)
+    image.onerror = reject
+    image.src = url
+  })
+}
+
 const turn=(x,y,z)=>new DOMMatrix().rotate(x,0,0).rotate(0,y,0).rotate(0,0,z)
 const rad=Math.PI/180
 function part(parent,cls,w,h){
@@ -41,7 +53,7 @@ function sheet(root,id,card){
   back.style.clipPath=card?cut:'polygon('+rim.map(([x,y])=>(w-x)+'px '+y+'px').join(',')+')'
   function ink(el,key){
     const bounds=shapes[key]
-    el.style.backgroundImage=texture(key)
+    el.style.backgroundImage='var(--paper-'+key+')'
     if(card){
       const sx=w/bounds.width,sy=h/bounds.height
       el.style.backgroundSize=bounds.w*sx+'px '+bounds.h*sy+'px'
@@ -74,7 +86,7 @@ function carton(root){
   const k=2,panels=[]
   function panel(x,y,w,h,shape){
     const el=part(root,shape?'carton-panel carton-flap':'carton-panel',k*w,k*h)
-    el.style.backgroundImage=texture('tx-box')
+    el.style.backgroundImage='var(--paper-tx-box)'
     el.style.backgroundSize=(840*k)+'px '+(840*2167/3000*k)+'px'
     el.style.backgroundPosition=(-x*k)+'px '+(-y*k)+'px'
     if(shape)el.style.clipPath=shape
@@ -144,6 +156,32 @@ export function initPaper(lab){
   const axes=[pitch,yaw,roll]
   let id,kind,draw,point,open=false,fold=0,goal=0
   let explored=false
+  let textureTicket = 0
+  const status = document.createElement('span')
+  status.className = 'image-status paper-loading'
+  status.setAttribute('role','status')
+  lab.append(status)
+  function loadTextures(keys){
+    const ticket = ++textureTicket
+    status.textContent = '贴图加载中'
+    Promise.all(keys.map(async key=>{
+      const url = displayImage(key)
+      let loaded
+      try {
+        loaded = await verifyTexture(url)
+      } catch (error) {
+        const original = fullImage(key)
+        if (original===url) throw error
+        loaded = await verifyTexture(original)
+      }
+      if (ticket===textureTicket) root.style.setProperty('--paper-'+key,texture(loaded))
+    })).then(()=>{
+      if (ticket===textureTicket) status.textContent = ''
+    },()=>{
+      if (ticket===textureTicket) status.textContent = '贴图加载失败，可点放大查看'
+    })
+  }
+
   const showState=()=>{
     const motif=kind==='motifs',box=kind==='packaging'
     if(motif&&open)explored=true
@@ -254,21 +292,23 @@ export function initPaper(lab){
   return {
     show(category,key,label){
       if(!['faces','motifs','portraits','packaging'].includes(category)){
-        draw=point=null;id=null;lab.hidden=true;tick.stop();root.replaceChildren()
+        textureTicket++;draw=point=null;id=null;lab.hidden=true;tick.stop();root.replaceChildren()
         return
       }
-      if(id===key)return
+      if(id===key && !status.textContent.includes('失败'))return
       tick.stop()
       id=key;kind=category;lab.dataset.model=kind
       lab.hidden=false;root.replaceChildren()
       point=null;open=false;fold=goal=0
+      root.removeAttribute('style')
+      loadTextures(kind==='faces'?[id,cardBack[0]]:[id])
       draw=kind==='packaging'?carton(root):sheet(root,id,kind==='faces')
       camera.setAttribute('aria-label',label+'，拖动或按方向键旋转，Home 键复位'+(kind==='motifs'?'，点击查看场景':''))
       if(kind==='motifs'){
         const [asset,name,line,source]=motifScenes[id]
         $('.motif-verse span',detail).textContent=line
         $('.motif-verse cite',detail).textContent=source
-        $('img',detail).src=fileUrl('./media/portfolio/'+asset+'.webp')
+        loadPicture($('img',detail),displayImage(asset),{fallback:fullImage(asset)})
         $('img',detail).alt=name
         $('.paper-callout span',detail).textContent=name
       }

@@ -1,3 +1,4 @@
+import variants from './image-variants.json' with {type:'json'}
 // 在线挑选、离线作者版和构建工具共用。清单之外的本机文件不参与导出。
 import {works,scenes,casts,edits,wanliEdits,cardBack,motifScenes} from './works.js'
 const names=['01','02','03']
@@ -6,6 +7,7 @@ const models=['frame','tape','node','rover','orbit','proof-04','proof-05',...nam
 const visual=[...names.flatMap(id=>['distance-'+id,'scene-'+id,'thumb-'+id]),'coast-art','coast-art-back']
 const graphics=['icons/mark','icons/wordmark']
 export const assets=[
+  ...Object.entries(variants).flatMap(([id,sizes])=>sizes.map(size=>'media/portfolio/'+id+'-'+size+'.webp')),
   ...[cardBack,...Object.values(motifScenes),...wanliEdits].map(([id])=>'media/portfolio/'+id+'.webp'),
   ...works.flatMap(work=>(work.videos||[]).flatMap(({id})=>['webp','mp4'].map(ext=>'media/portfolio/'+id+'.'+ext))),
   'media/portfolio/voyage.webp',
