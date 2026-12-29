@@ -1,7 +1,7 @@
 /* 连续打孔纸和记录仪。左边固定，右边是唯一的阅读滚动区。 */
 .logbook{
   --binding:42.3%;--gutter:clamp(31px,4.2vw,92px);--quiet:#555b5e;--line:#c7cbcb;
-  --type:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",var(--zh);
+  --type:var(--zh);
   background:#fcfcf9;color:#171a1e
 }
 .log-station{
@@ -149,7 +149,7 @@
 a.note-station:is(:hover,:focus-visible){color:#101417;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#ddc900;text-underline-offset:4px}
 .note-row p,.journal-sheet .note-row p{
   margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;line-break:auto;
-  font:475 clamp(16px,1.2vw,21px)/1.7 var(--type,"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",var(--zh));
+  font:475 clamp(16px,1.2vw,21px)/1.7 var(--type,var(--zh));
   color:#17191c;tab-size:4
 }
 .manage-entry{display:flex;align-items:center;margin-left:auto;gap:2px}

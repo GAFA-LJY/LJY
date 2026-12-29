@@ -13,8 +13,11 @@ export function displayImage(id) {
 
 const requests = new WeakMap()
 export function loadPicture(image, url, {fallback=url, ready, keep=false}={}) {
-  if (requests.get(image)===url && image.dataset.imageState!=='error') return
-  requests.set(image,url)
+  const previous = requests.get(image)
+  if (previous?.url===url && image.dataset.imageState!=='error') return
+  clearTimeout(previous?.timer)
+  const request = {url,timer:undefined}
+  requests.set(image,request)
   const parent = image.parentElement
   let status = parent.querySelector(':scope > .image-status')
   if (!status) {
@@ -27,11 +30,17 @@ export function loadPicture(image, url, {fallback=url, ready, keep=false}={}) {
   const retain = keep && image.dataset.imageState==='ready'
   if (!retain) {
     image.dataset.imageState = 'pending'
-    status.textContent = '图片加载中'
+    status.textContent = ''
+    request.timer = setTimeout(()=>{
+      if (requests.get(image)===request && image.dataset.imageState==='pending') {
+        status.textContent = '图片加载中'
+      }
+    },1000)
   }
   let retried = false
   image.decoding = 'async'
   image.onload = () => {
+    clearTimeout(request.timer)
     image.dataset.imageState = 'ready'
     status.textContent = ''
     ready?.(image)
@@ -42,6 +51,7 @@ export function loadPicture(image, url, {fallback=url, ready, keep=false}={}) {
       image.src = fallback
       return
     }
+    clearTimeout(request.timer)
     image.dataset.imageState = 'error'
     status.textContent = '图片加载失败，可切换后重试'
   }
