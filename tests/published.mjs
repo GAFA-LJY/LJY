@@ -119,7 +119,7 @@ try{
   assert.deepEqual(await entry.allTextContents(),['1918','客地归心','骨肉时牵万里梦，韦韝怎奈五更愁'])
   await shot('voyage')
   await key('Escape')
-  for(const [slug,count] of [['wanli',6],['tianxia',4],['lake',9]]){
+  for(const [slug,count] of [['wanli',25],['tianxia',4],['lake',9]]){
     await at('projects/'+slug,'#projects[data-work="'+slug+'"] .work-image')
     assert.equal(await page.locator('.work-frames button').count(),count)
     assert.equal(await page.locator('.workshop').isVisible(),slug==='wanli')
